@@ -9,6 +9,11 @@ spilled in a wide fan, the plant sprawled across the floorboards, and a
 trail of muddy paw prints leading straight back to the cat, which wears
 a leaf on its head and soil on its cheek. No lettering anywhere.
 Rendered procedurally at 2x supersampling to a 1024x1024 PNG.
+
+Revision note: the first render's paw-print trail was too small to read
+and the tail kinked at the corner. The prints were enlarged and pulled
+onto the rug, the tail curve smoothed, hind paws added at the haunches,
+the pot's base band softened, and the leaf on the cat's head enlarged.
 """
 import math, os, struct, zlib
 
@@ -192,17 +197,18 @@ def draw():
         poly([(cx + (p[0]-cx)*0.8, cy + (p[1]-cy)*0.8) for p in pts],
              C("d1704a"))
     # muddy paw-print trail from the pot straight back to the cat
-    paw_print(668, 918, 1.0, soil2, 0.95, -70)
-    paw_print(588, 952, 1.0, soil2, 0.9, -95)
-    paw_print(505, 930, 0.95, soil2, 0.85, -70)
-    paw_print(735, 878, 0.9, soil2, 0.95, -55)
+    paw_print(660, 928, 1.25, soil2, 0.95, -70)
+    paw_print(568, 962, 1.25, soil2, 0.92, -95)
+    paw_print(482, 938, 1.15, soil, 0.9, -70)
+    paw_print(742, 884, 1.1, soil2, 0.95, -55)
 
     # ---- overturned flowerpot, big and unmistakable ----
     pot = C("d1704a"); pot_d = C("a94f2e"); pot_l = C("e8936b")
     rellipse(760, 742, 138, 104, 16, INK)
     rellipse(760, 742, 128, 95, 16, pot)
     rellipse(728, 705, 96, 52, 16, pot_l)
-    rellipse(668, 712, 26, 78, 16, pot_d)              # base band
+    rellipse(676, 714, 20, 72, 16, pot_d)              # base band
+    rellipse(690, 700, 14, 58, 16, pot_l, 0.55)
     rellipse(866, 782, 44, 88, 16, INK)                # open rim
     rellipse(866, 782, 36, 79, 16, C("f2c49b"))
     rellipse(872, 788, 27, 66, 16, soil)               # soil still inside
@@ -214,10 +220,10 @@ def draw():
     fur = C("f09a3e"); fur_d = C("d17a24"); stripe = C("b85f16")
     cream = C("fff1dd")
     # tail curled neatly around the front paws, striped tip
-    curve([(300, 862), (205, 905), (215, 962), (330, 975), (455, 955)],
-          56, INK)
-    curve([(300, 862), (205, 905), (215, 962), (330, 975), (455, 955)],
-          44, fur)
+    tail = [(300, 862), (228, 892), (198, 932), (232, 966), (320, 978),
+            (410, 970), (462, 952)]
+    curve(tail, 56, INK)
+    curve(tail, 44, fur)
     for x, y in [(228, 938), (285, 962), (355, 968)]:
         ellipse(x, y, 15, 24, stripe)
     ellipse(462, 952, 30, 24, cream)
@@ -235,6 +241,10 @@ def draw():
     ellipse(366, 924, 42, 24, INK); ellipse(366, 922, 36, 19, cream)
     for x in (354, 378):
         line(x, 910, x, 932, 5, INK)
+    ellipse(238, 902, 48, 24, INK); ellipse(238, 900, 42, 19, cream)  # hind paws
+    ellipse(606, 902, 48, 24, INK); ellipse(606, 900, 42, 19, cream)
+    for x in (226, 250, 594, 618):
+        line(x, 888, x, 910, 5, INK)
     line(486, 720, 552, 628, 58, INK); line(486, 720, 552, 628, 46, fur)
     ellipse(560, 612, 42, 38, INK); ellipse(560, 612, 35, 31, cream)
     for dx, dy in [(-22, -26), (0, -34), (22, -26)]:
@@ -286,7 +296,7 @@ def draw():
     poly([(444, 648), (462, 638), (462, 658)], C("ffd94d"))
     ellipse(410, 644, 4, 4, INK)
     # the leaf it does not know is on its head
-    leaf(452, 268, 0.85, -32, C("57c166"))
+    leaf(458, 264, 1.05, -32, C("57c166"))
 
 def save(path):
     raw = bytearray()
